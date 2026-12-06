@@ -1,0 +1,2 @@
+insert into booking (title, status, attendees, created_at, start_time, end_time, room_id, client_id) values
+    ('Szkolenie zespołu', 'CONFIRMED', 10, '2026-11-21 09:00:00', '2026-11-26 09:00:00', '2026-11-26 12:00:00', 1, 1);
