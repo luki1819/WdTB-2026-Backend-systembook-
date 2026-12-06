@@ -1,3 +1,4 @@
+
 package pl.wsb.systembook.booking.repository;
 
 import org.junit.jupiter.api.DisplayName;
@@ -9,6 +10,7 @@ import org.springframework.test.context.jdbc.Sql;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import org.springframework.test.context.jdbc.SqlConfig;
 
 @DataJpaTest
 class P3BookingRepositoryTest {
@@ -17,7 +19,7 @@ class P3BookingRepositoryTest {
     private BookingRepository bookings;
 
     @Test
-    @Sql("/sql/p3.sql")
+    @Sql(scripts = "/sql/p3.sql", config = @SqlConfig(encoding = "UTF-8"))
     @DisplayName("P3 Jak wykorzystywane są sale: liczba rezerwacji i uczestników w każdej sali")
     void p3RoomUsage() {
         List<RoomLoad> load = bookings.roomLoad();
